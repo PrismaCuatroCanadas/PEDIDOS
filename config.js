@@ -2,9 +2,8 @@
 // Mientras SUPABASE_URL y SUPABASE_ANON_KEY estén vacíos, la página corre en MODO DEMO:
 // los datos quedan solo en el teléfono que la abre (sirve para probar, no para el pueblo).
 window.CONFIG = {
-  SUPABASE_URL: '',        // Ej: 'https://abcdefgh.supabase.co'
-  SUPABASE_ANON_KEY: '',   // La "Publishable key" (sb_publishable_...) o la "anon" de Supabase. Nunca la "secret"
-
+  SUPABASE_URL: 'https://fljcsbefxqnoygwxcufo.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_dOi567zh9Zj1QV2zBAR5hA_BSQ0nbga',
   APP_NAME: 'Pedidos del Pueblo',
   COUNTRY_CODE: '591',     // Bolivia
   OWNER_PHONE: '60025300', // WhatsApp de quien administra y hace las entregas
