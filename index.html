@@ -5,20 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d6b50">
 <title>Pedidos del Pueblo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<!-- Las tipografías se piden sin bloquear la página: si no cargan, se usa la del teléfono. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="app"><p class="loading">Cargando…</p></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+
+<!-- Si algo falla al arrancar, esto lo muestra en pantalla en vez de dejar "Cargando…" para siempre. -->
+<script>
+(function () {
+  var problems = [];
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t !== window && (t.src || t.href)) {
+      var u = String(t.src || t.href);
+      if (u.indexOf('fonts.googleapis') < 0) problems.push('No se pudo cargar el archivo: ' + u.replace(location.origin, ''));
+    } else {
+      problems.push('Error en el código: ' + e.message + (e.filename ? ' (' + String(e.filename).split('/').slice(-2).join('/') + ' línea ' + e.lineno + ')' : ''));
+    }
+  }, true);
+  setTimeout(function () {
+    if (window.__ppBooted) return;
+    var app = document.getElementById('app');
+    if (!app) return;
+    var list = problems.slice();
+    if (!window.CONFIG) list.push('No se leyó js/config.js. Revisa que no le falte una comilla, una coma o una llave.');
+    if (window.CONFIG && !window.U) list.push('No se leyó js/util.js.');
+    if (window.CONFIG && !window.DEMO_API) list.push('No se leyó js/api-demo.js.');
+    if (!list.length) list.push('La página tardó demasiado en arrancar. Revisa tu conexión y recarga.');
+    var box = document.createElement('div');
+    box.style.cssText = 'max-width:640px;margin:0 auto;padding:24px 16px;font:16px/1.5 system-ui,sans-serif';
+    var h = document.createElement('h2'); h.textContent = 'La página no pudo arrancar'; h.style.margin = '0 0 12px';
+    box.appendChild(h);
+    var p = document.createElement('p'); p.textContent = 'Envía una captura de este mensaje a quien te ayuda:'; box.appendChild(p);
+    var ul = document.createElement('ul');
+    list.forEach(function (m) { var li = document.createElement('li'); li.textContent = m; li.style.cssText = 'margin:6px 0;word-break:break-word'; ul.appendChild(li); });
+    box.appendChild(ul);
+    var q = document.createElement('p'); q.style.color = '#666';
+    q.textContent = 'Dirección abierta: ' + location.href + ' · index.html debe estar en la raíz del repositorio, junto a las carpetas css, js, vendor y supabase.';
+    box.appendChild(q);
+    var b = document.createElement('button'); b.textContent = 'Recargar'; b.style.cssText = 'font:600 16px system-ui;min-height:48px;padding:0 18px;margin-top:8px';
+    b.onclick = function () { location.reload(); }; box.appendChild(b);
+    app.replaceChildren(box);
+  }, 12000);
+})();
+</script>
+
 <script src="js/config.js"></script>
 <script src="js/util.js"></script>
 <script src="js/api-demo.js"></script>
+<script src="vendor/supabase/supabase.js"></script>
 <script src="js/api-supabase.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

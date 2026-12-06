@@ -41,7 +41,7 @@ Esa clave es pública por diseño. Lo que protege los datos son las reglas del a
 
 ### 3. Subir a GitHub Pages
 1. En https://github.com crea un repositorio nuevo (público).
-2. Sube todos los archivos de esta carpeta (**Add file → Upload files**).
+2. Descomprime el zip y sube **el contenido** de la carpeta `pueblo-pedidos` (**Add file → Upload files**), no la carpeta en sí. Al terminar, en la primera pantalla del repositorio deben verse directamente `index.html`, `LEEME.md` y las carpetas `css`, `js`, `vendor` y `supabase`. Si ves una sola carpeta llamada `pueblo-pedidos`, los archivos quedaron un nivel más adentro: abre la página con `/pueblo-pedidos/` al final de la dirección, o vuelve a subirlos sin esa carpeta. La carpeta `vendor` es obligatoria (trae el mapa y la conexión con Supabase).
 3. **Settings → Pages → Build and deployment**: Source = "Deploy from a branch", Branch = `main`, carpeta `/ (root)`. Guarda.
 4. En un par de minutos tendrás la dirección `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
 
@@ -56,6 +56,17 @@ Esa clave es pública por diseño. Lo que protege los datos son las reglas del a
    - Sube la imagen del **QR de cobro** de tu banco.
    - Toca **Usar mi ubicación como centro** estando en tu pueblo y guarda.
    - Ajusta el costo de envío (por defecto: Bs 5 base + Bs 2 por km, mínimo Bs 5, hasta 6 km).
+
+---
+
+## Si la página se queda en "Cargando…"
+
+La página ahora muestra en pantalla qué falló si no arranca en 12 segundos. Mira ese mensaje:
+
+- **"No se pudo cargar el archivo: /js/…" o "/vendor/…":** falta ese archivo o está en otra carpeta. Revisa en GitHub que existan las carpetas `js`, `css` y `vendor` junto a `index.html`.
+- **"No se leyó js/config.js":** al editar `config.js` se borró una comilla, una coma o el punto y coma. Cada línea debe quedar como `SUPABASE_URL: 'https://...supabase.co',` (con las comillas y la coma al final).
+- **Sale una pantalla en blanco o la versión vieja:** espera 2 minutos y recarga. GitHub Pages tarda en publicar los cambios. En **Settings → Pages** debe decir "Your site is live".
+- **"El servidor tarda mucho en responder":** revisa tu internet. Si Supabase estuvo una semana sin visitas, entra a su panel y toca **Restore project**.
 
 ---
 
@@ -103,4 +114,5 @@ En **Administración → Entregas** ves cada pedido pagado: dónde recoger y dó
 | `js/api-demo.js` | Modo demo (todo en el teléfono) |
 | `js/util.js` | Funciones de apoyo |
 | `supabase/schema.sql` | Tablas, reglas de seguridad y cálculo de envío |
+| `vendor/` | Mapa (Leaflet) y conexión con Supabase, ya incluidos para no depender de servidores externos |
 | `.nojekyll` | Evita que GitHub Pages procese los archivos |
